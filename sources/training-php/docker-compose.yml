@@ -1,0 +1,17 @@
+version: "3"
+
+services:
+  php-app:
+    build: .
+    container_name: php-training
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+    restart: always
+    networks:
+      - web-net
+
+networks:
+  web-net:
+    driver: bridge

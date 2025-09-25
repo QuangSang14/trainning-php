@@ -30,12 +30,12 @@ abstract class BaseModel {
      * Query in database
      */
     protected function query($sql) {
-        $result = self::$_connection->query($sql);
-        if ($result === false) {
-            die("Error in query: " . self::$_connection->error);
-        }
-        return $result;
+    $result = self::$_connection->query($sql);
+    if ($result === false) {
+        throw new Exception("❌ Query failed: " . self::$_connection->error . " | SQL: " . $sql);
     }
+    return $result;
+}
 
     /**
      * Select statement
